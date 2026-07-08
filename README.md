@@ -24,15 +24,15 @@ To simplify control synthesis and eliminate constraint forces, the system is ref
 $$v = [v_{base}, \omega_{base}, \dot{q}_0, \dot{q}_1, \dot{q}_2]^T$$
 
 ### System Properties
-* **Controllability:** Global kinematic and dynamic controllability are rigorously proven. Applying **Chow's Theorem**, the accessibility algebra spans the entire state-space ($\text{dim}(\Delta_1)=6$), showing that global kinematic accessibility directly transfers to the full dynamic cascade.
-* **Parametric Observability:** The end-effector (EE) carries an unknown point mass payload ($m_p$). By utilizing filtration techniques and Lie derivatives, the payload mass is proven to be **locally observable**, justifying the implementation of adaptive estimation schemes.
+* **Controllability:** global kinematic and dynamic controllability are rigorously proven. Applying **Chow's Theorem**, the accessibility algebra spans the entire state-space ($\text{dim}(\Delta_1)=6$), showing that global kinematic accessibility directly transfers to the full dynamic cascade.
+* **Parametric Observability:** the end-effector (EE) carries an unknown point mass payload ($m_p$). By utilizing filtration techniques and Lie derivatives, the payload mass is proven to be **locally observable**, justifying the implementation of adaptive estimation schemes.
 
 ---
 
 ## Redundancy Management & Kinematic Control
 The robot manages operational redundancy using a **Soft Task Priority** framework via Closed-Loop Inverse Kinematics (CLIK):
-* **Primary Task:** Linear trajectory tracking along the $Z$-axis for the end-effector.
-* **Secondary Task:** Circular path tracking for the mobile base.
+* **Primary Task:** linear trajectory tracking along the $Z$-axis for the end-effector.
+* **Secondary Task:** circular path tracking for the mobile base.
 
 To overcome the limits of the standard Moore-Penrose pseudo-inverse (which exhibits numerical explosions near kinematic singularities and induces unnecessary base motion), this implementation uses **Damped Least Squares (DLS)** with a **distance-dependent weight matrix $W$**:
 
@@ -83,7 +83,7 @@ https://github.com/user-attachments/assets/b9e2b5b6-c488-4429-b5e6-17a5e2474b65
 ## How to Run
 1. Open MATLAB and add the project folders to your path.
 2. Run the DynamicControl script.
-4. Open and run the **Simulink architecture** (`.slx` file) to execute the simulation.
+4. Open and run the **Simulink** (`.slx` file) to execute the simulation.
 
 ---
 
